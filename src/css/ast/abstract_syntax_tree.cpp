@@ -4,7 +4,9 @@
 #include "radiant/css/ast/ast_node.h"
 #include "radiant/css/types/Color.h"
 #include "radiant/css/types/Float.h"
+#include "radiant/css/types/Function.h"
 #include "radiant/css/types/Integer.h"
+#include "radiant/css/types/RuntimeFunction.h"
 #include "radiant/css/types/Unit.h"
 #include "radiant/util/logger/Logger.h"
 
@@ -85,7 +87,8 @@ namespace Radiant::StyleSheetParser {
 	AbstractSyntaxTree::AbstractSyntaxTree(std::vector<AstNode*> children)
 	    : AstNode(AstNodeType::ROOT, Token(TokenType::IDENTFIER, "root"), children) {}
 
-	std::unordered_map<std::string, StyleSheet> AbstractSyntaxTree::toStyleSheets() {
+	std::unordered_map<std::string, StyleSheet>
+	AbstractSyntaxTree::toStyleSheets(const std::unordered_map<std::string, Types::RuntimeFunction>& functionMap) {
 		std::unordered_map<std::string, StyleSheet> stylesheets;
 
 		// Level 1: selector blocks
@@ -101,7 +104,7 @@ namespace Radiant::StyleSheetParser {
 						// Level 3: property values
 						for (AstNode* valueNode : propertyNode->children) {
 							std::string tokenValue(valueNode->token.getValue());
-							styleSheetEntry.add(this->valueOfNode(valueNode));
+							styleSheetEntry.add(this->valueOfNode(valueNode, functionMap));
 						}
 
 						// Verify that the property has a corosponding enum mapped.
@@ -120,7 +123,9 @@ namespace Radiant::StyleSheetParser {
 		return stylesheets;
 	}
 
-	StyleSheetValue AbstractSyntaxTree::valueOfNode(AstNode* node) {
+	StyleSheetValue
+	AbstractSyntaxTree::valueOfNode(AstNode*                                                       node,
+	                                const std::unordered_map<std::string, Types::RuntimeFunction>& functionMap) {
 		std::string tokenValue = node->token.getValue();
 
 		switch (node->type) {
@@ -145,9 +150,10 @@ namespace Radiant::StyleSheetParser {
 			case AstNodeType::FUNCTION: {
 				std::vector<StyleSheetValue> parameters;
 				for (int i = 0; i < node->children.size(); i++) {
-					parameters.push_back(this->valueOfNode(node->children[i]));
+					parameters.push_back(this->valueOfNode(node->children[i], functionMap));
 				}
-				return StyleSheetValue(Types::Function(tokenValue, this->FUNCTION_MAP.at(tokenValue), parameters));
+
+				return StyleSheetValue(Types::Function(tokenValue, &(functionMap.at(tokenValue)), parameters));
 			}
 			default:
 				Logger::error("Invalid Property Value: \"" + tokenValue + "\"");

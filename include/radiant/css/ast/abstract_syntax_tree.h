@@ -16,30 +16,20 @@ namespace Radiant::StyleSheetParser {
 			int      index  = 0;
 	};
 
-	template <typename R, typename... Args, std::size_t... Is>
-	static R
-	invokeHelper(R (*fn)(Args...), std::vector<StyleSheetValue> params, std::index_sequence<Is...> indexSequence) {
-		return fn(params[Is].get<Args>().value()...);
-	}
-
-	template <typename R, typename... Args>
-	static Types::RuntimeFunction registerFunction(R (*fn)(Args...)) {
-		return [fn](std::vector<StyleSheetValue> params) {
-			return StyleSheetValue{invokeHelper(fn, params, std::index_sequence_for<Args...>{})};
-		};
-	};
-
 	class AbstractSyntaxTree : public AstNode {
 		public:
 			AbstractSyntaxTree(std::vector<Token> tokens);
 
 			AbstractSyntaxTree(std::vector<AstNode*> children);
 
-			std::unordered_map<std::string, StyleSheet> toStyleSheets();
-			void                                        display();
+			std::unordered_map<std::string, StyleSheet>
+			toStyleSheets(const std::unordered_map<std::string, Types::RuntimeFunction>& functionMap);
+
+			void display();
 
 		private:
-			StyleSheetValue valueOfNode(AstNode* node);
+			StyleSheetValue valueOfNode(AstNode*                                                       node,
+			                            const std::unordered_map<std::string, Types::RuntimeFunction>& functionMap);
 
 			inline static const std::unordered_map<std::string, StyleSheetProperty> PROPERTY_MAP{
 			    {"width", StyleSheetProperty::WIDTH},
@@ -56,9 +46,6 @@ namespace Radiant::StyleSheetParser {
 			    {"margin-top", StyleSheetProperty::MARGIN_TOP},
 			    {"margin-bottom", StyleSheetProperty::MARGIN_BOTTOM},
 			};
-
-			inline static const std::unordered_map<std::string, Types::RuntimeFunction> FUNCTION_MAP{
-			    {"rgb", registerFunction(&Functions::rgb)}};
 	};
 
 	std::ostream& operator<<(std::ostream& os, const AbstractSyntaxTree& obj);

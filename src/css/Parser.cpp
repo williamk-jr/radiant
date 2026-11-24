@@ -15,11 +15,17 @@
 #include <vector>
 
 namespace Radiant::StyleSheetParser {
+	Parser::Parser() {
+		this->registerFunction("rgb", &Functions::rgb);
+		this->registerFunction("rgba", &Functions::rgba);
+	}
+
 	std::unordered_map<std::string, StyleSheet> Parser::getStyleSheets(std::filesystem::path path) {
 		std::vector<Token> tokens = this->tokenize(path);
 		AbstractSyntaxTree abstractSyntaxTree(tokens);
 		abstractSyntaxTree.display();
-		return abstractSyntaxTree.toStyleSheets();
+
+		return abstractSyntaxTree.toStyleSheets(Parser::FUNCTION_MAP);
 	}
 
 	std::vector<Token> Parser::tokenize(std::filesystem::path file) {

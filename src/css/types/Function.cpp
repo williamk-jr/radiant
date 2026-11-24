@@ -1,9 +1,10 @@
 #include "radiant/css/types/Function.h"
 
 #include "radiant/css/StyleSheetValue.h"
+#include "radiant/css/types/RuntimeFunction.h"
 
 namespace Radiant::StyleSheetParser::Types {
-	Function::Function(std::string name, RuntimeFunction function, std::vector<StyleSheetValue> parameters)
+	Function::Function(std::string name, const RuntimeFunction* function, std::vector<StyleSheetValue> parameters)
 	    : name(name), function(function), parameters(parameters) {}
 
 	StyleSheetValue Function::resolve(float referenceLength) {
@@ -18,6 +19,6 @@ namespace Radiant::StyleSheetParser::Types {
 			}
 		}
 
-		return this->function(resolvedParameters);
+		return (*this->function)(resolvedParameters);
 	}
 } // namespace Radiant::StyleSheetParser::Types

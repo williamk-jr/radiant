@@ -1,6 +1,5 @@
 #pragma once
 
-#include <functional>
 #include <string>
 #include <vector>
 
@@ -8,18 +7,18 @@ namespace Radiant::StyleSheetParser {
 	class StyleSheetValue;
 
 	namespace Types {
-
-		using RuntimeFunction = std::function<StyleSheetValue(std::vector<StyleSheetValue>)>;
+		class RuntimeFunction;
 
 		class Function {
 			public:
-				Function(std::string name, RuntimeFunction function, std::vector<StyleSheetValue> parameters);
+				/*TODO: find safer way to handle circular import. */
+				Function(std::string name, const RuntimeFunction* function, std::vector<StyleSheetValue> parameters);
 
 				StyleSheetValue resolve(float referenceLength);
 
 			private:
 				std::string                  name;
-				RuntimeFunction              function;
+				const RuntimeFunction*       function;
 				std::vector<StyleSheetValue> parameters;
 		};
 	} // namespace Types
