@@ -5,6 +5,7 @@
 #include "radiant/css/types/RuntimeFunction.h"
 
 #include <catch2/catch_test_macros.hpp>
+#include <memory>
 #include <radiant/core/render/vulkan/VulkanInstance.h>
 
 using namespace Radiant::StyleSheetParser;
@@ -18,11 +19,11 @@ Types::Integer sub(Types::Integer a, Types::Integer b) {
 }
 
 TEST_CASE("Test Function type.", "[CSS_Parser]") {
-	Types::RuntimeFunction add_wrapper{&add};
-	Types::RuntimeFunction sub_wrapper{&sub};
+	std::shared_ptr<Types::RuntimeFunction> add_wrapper = std::make_shared<Types::RuntimeFunction>(&add);
+	std::shared_ptr<Types::RuntimeFunction> sub_wrapper = std::make_shared<Types::RuntimeFunction>(&sub);
 
 	Types::Function testFunction{
-	    "test", &add_wrapper, {StyleSheetValue{Types::Integer{10}}, StyleSheetValue{Types::Integer{10}}}};
+	    "test", add_wrapper, {StyleSheetValue{Types::Integer{10}}, StyleSheetValue{Types::Integer{10}}}};
 
 	SECTION("Test function resolution.") {
 		Radiant::StyleSheetParser::StyleSheetValue value = testFunction.resolve(0.0f);
@@ -32,9 +33,9 @@ TEST_CASE("Test Function type.", "[CSS_Parser]") {
 
 	SECTION("Test compound function resolution.") {
 		// clang-format off
-	  Types::Function testFunction{"test", &add_wrapper, {
+	  Types::Function testFunction{"test", add_wrapper, {
       StyleSheetValue{Types::Integer{10}}, 
-      StyleSheetValue{Types::Function{"test2", &sub_wrapper, {
+      StyleSheetValue{Types::Function{"test2", sub_wrapper, {
         StyleSheetValue{Types::Integer{10}}, 
         StyleSheetValue{Types::Integer{5}} 
       }}}

@@ -8,12 +8,12 @@
 #include "radiant/css/types/RuntimeFunction.h"
 
 #include <filesystem>
+#include <memory>
 #include <string>
 #include <unordered_map>
 #include <vector>
 
 namespace Radiant::StyleSheetParser {
-
 	class Parser {
 		public:
 			Parser();
@@ -28,11 +28,11 @@ namespace Radiant::StyleSheetParser {
 
 			template <typename R, typename... Args>
 			void registerFunction(std::string name, R (*fn)(Args...)) {
-				Parser::FUNCTION_MAP[name] = Types::RuntimeFunction{fn};
+				Parser::FUNCTION_MAP[name] = std::make_shared<Types::RuntimeFunction>(fn);
 			}
 
 		private:
-			inline static std::unordered_map<std::string, Types::RuntimeFunction> FUNCTION_MAP;
+			inline static std::unordered_map<std::string, std::shared_ptr<Types::RuntimeFunction>> FUNCTION_MAP;
 
 			TokenType       identifyToken(std::string token);
 			StyleSheetValue getValue(AstNode* value);

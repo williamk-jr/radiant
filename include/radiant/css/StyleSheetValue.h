@@ -8,6 +8,7 @@
 #include "radiant/css/types/Unit.h"
 
 #include <charconv>
+#include <memory>
 #include <optional>
 #include <string>
 #include <type_traits>

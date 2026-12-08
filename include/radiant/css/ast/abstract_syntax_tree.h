@@ -6,6 +6,7 @@
 #include "radiant/css/Token.h"
 #include "radiant/css/ast/ast_node.h"
 
+#include <memory>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -23,13 +24,14 @@ namespace Radiant::StyleSheetParser {
 			AbstractSyntaxTree(std::vector<AstNode*> children);
 
 			std::unordered_map<std::string, StyleSheet>
-			toStyleSheets(const std::unordered_map<std::string, Types::RuntimeFunction>& functionMap);
+			toStyleSheets(const std::unordered_map<std::string, std::shared_ptr<Types::RuntimeFunction>>& functionMap);
 
 			void display();
 
 		private:
-			StyleSheetValue valueOfNode(AstNode*                                                       node,
-			                            const std::unordered_map<std::string, Types::RuntimeFunction>& functionMap);
+			StyleSheetValue
+			valueOfNode(AstNode*                                                                        node,
+			            const std::unordered_map<std::string, std::shared_ptr<Types::RuntimeFunction>>& functionMap);
 
 			inline static const std::unordered_map<std::string, StyleSheetProperty> PROPERTY_MAP{
 			    {"width", StyleSheetProperty::WIDTH},

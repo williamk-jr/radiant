@@ -5,8 +5,10 @@
 #include "radiant/css/types/Integer.h"
 #include "radiant/css/types/Unit.h"
 
+#include <memory>
+
 namespace Radiant::StyleSheetParser::Types {
 	template <typename T>
 	concept StyleSheetType = std::is_same_v<T, Unit> || std::is_same_v<T, Color> || std::is_same_v<T, Integer>
-	                      || std::is_same_v<T, Float> || std::is_same_v<T, Function> || std::is_same_v<T, std::string>;
+	                      || std::is_same_v<T, Function> || std::is_same_v<T, Float> || std::is_same_v<T, std::string>;
 }

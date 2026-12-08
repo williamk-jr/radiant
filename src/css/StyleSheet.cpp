@@ -5,6 +5,8 @@
 #include <cstddef>
 
 namespace Radiant::StyleSheetParser {
+	StyleSheet::StyleSheet() {}
+
 	void StyleSheet::add(StyleSheetProperty property, StyleSheetEntry entry) {
 		this->styles[property] = entry;
 	}
