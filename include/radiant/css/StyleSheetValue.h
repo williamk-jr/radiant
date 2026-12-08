@@ -7,8 +7,6 @@
 #include "radiant/css/types/StyleSheetTypes.h"
 #include "radiant/css/types/Unit.h"
 
-#include <charconv>
-#include <memory>
 #include <optional>
 #include <string>
 #include <type_traits>
@@ -40,15 +38,9 @@ namespace Radiant::StyleSheetParser {
 				} else if constexpr (std::is_same_v<T, Types::Color>) {
 					return {Types::Color::fromString(strValue)};
 				} else if constexpr (std::is_same_v<T, Types::Integer>) {
-					int32_t                integer = 0;
-					std::from_chars_result result =
-					    std::from_chars(strValue.data(), strValue.data() + strValue.size(), integer);
-					return {Types::Integer(integer)};
+					return {Types::Integer::fromString(strValue)};
 				} else if constexpr (std::is_same_v<T, Types::Float>) {
-					float                  floatingPoint = 0.0;
-					std::from_chars_result result =
-					    std::from_chars(strValue.data(), strValue.data() + strValue.size(), floatingPoint);
-					return {Types::Float(floatingPoint)};
+					return {Types::Float::fromString(strValue)};
 				} else if constexpr (std::is_same_v<T, std::string>) {
 					return {strValue};
 				}

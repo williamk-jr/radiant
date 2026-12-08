@@ -16,15 +16,21 @@ namespace Radiant::StyleSheetParser::Types {
 	class Color {
 		public:
 			Color(uint8_t red, uint8_t green, uint8_t blue, uint8_t alpha);
+
 			Color(uint32_t hex);
+
 			Color(Colors keyword);
 
 			uint8_t getRed();
+
 			uint8_t getGreen();
+
 			uint8_t getBlue();
+
 			uint8_t getAlpha();
 
-			static bool  isColor(const std::string& str);
+			static bool isColor(const std::string& str);
+
 			static Color fromString(std::string color);
 
 		private:

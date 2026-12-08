@@ -1,6 +1,7 @@
 #include "radiant/css/Parser.h"
 
 #include "radiant/css/StyleSheet.h"
+#include "radiant/css/StyleSheetFunctions.h"
 #include "radiant/css/Token.h"
 #include "radiant/css/ast/abstract_syntax_tree.h"
 #include "radiant/css/types/Color.h"

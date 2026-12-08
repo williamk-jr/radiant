@@ -20,7 +20,6 @@ namespace Radiant::StyleSheetParser {
 
 		class Function {
 			public:
-				/*TODO: find safer way to handle circular import. */
 				Function(std::string                            name,
 				         const std::shared_ptr<RuntimeFunction> function,
 				         std::vector<StyleSheetValue>           parameters);

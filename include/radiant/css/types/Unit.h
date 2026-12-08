@@ -9,7 +9,8 @@ namespace Radiant::StyleSheetParser::Types {
 		public:
 			Unit(float value, UnitType unit);
 
-			float    getValue();
+			float getValue();
+
 			UnitType getUnit();
 
 			Unit resolve(float referenceLength);

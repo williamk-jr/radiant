@@ -3,7 +3,6 @@
 #include "radiant/css/StyleSheetValue.h"
 
 #include <functional>
-#include <string>
 #include <vector>
 
 namespace Radiant::StyleSheetParser {

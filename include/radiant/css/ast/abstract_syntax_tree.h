@@ -1,6 +1,5 @@
 #pragma once
 #include "radiant/css/StyleSheet.h"
-#include "radiant/css/StyleSheetFunctions.h"
 #include "radiant/css/StyleSheetProperty.h"
 #include "radiant/css/StyleSheetValue.h"
 #include "radiant/css/Token.h"

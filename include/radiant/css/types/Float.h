@@ -1,5 +1,7 @@
 #pragma once
 
+#include <string>
+
 namespace Radiant::StyleSheetParser::Types {
 	class Float {
 		public:
@@ -9,6 +11,8 @@ namespace Radiant::StyleSheetParser::Types {
 			operator float() const {
 				return this->value;
 			}
+
+			static Float fromString(const std::string& str);
 
 		private:
 			float value;
