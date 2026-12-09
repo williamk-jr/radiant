@@ -18,9 +18,9 @@ namespace Radiant::StyleSheetParser {
 		public:
 			Parser();
 
-			std::unordered_map<std::string, StyleSheet> getStyleSheets(std::filesystem::path path);
+			std::unordered_map<std::string, StyleSheet> parseStyleSheet(std::filesystem::path path);
 
-			std::vector<Token> tokenize(std::filesystem::path file);
+			std::unordered_map<std::string, StyleSheet> parseStyleSheet(const std::string& stylesheet);
 
 			std::vector<Token> tokenize(std::string contents);
 
@@ -34,9 +34,11 @@ namespace Radiant::StyleSheetParser {
 		private:
 			inline static std::unordered_map<std::string, std::shared_ptr<Types::RuntimeFunction>> FUNCTION_MAP;
 
-			TokenType       identifyToken(std::string token);
+			TokenType identifyToken(std::string token);
+
 			StyleSheetValue getValue(AstNode* value);
-			void            addToken(std::vector<Token>& tokenList, std::string token);
+
+			void addToken(std::vector<Token>& tokenList, std::string token);
 
 			bool isIdentifier(const std::string& token);
 	};

@@ -13,6 +13,7 @@
 #include "radiant/css/Parser.h"
 #include "radiant/css/StyleSheetEntry.h"
 
+#include <filesystem>
 #include <glm/ext/matrix_clip_space.hpp>
 #include <memory>
 #include <string>
@@ -132,7 +133,7 @@ namespace Radiant {
 		        .build());
 
 		std::unordered_map<std::string, StyleSheetParser::StyleSheet> styleSheets =
-		    this->stylesheetParser->getStyleSheets("./assets/test.css");
+		    this->stylesheetParser->parseStyleSheet(std::filesystem::path{"./assets/test.css"});
 
 		Quad2D                quad;
 		std::vector<Vertex>   verticies = quad.getVerticies();

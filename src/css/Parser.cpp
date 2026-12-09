@@ -25,20 +25,12 @@ namespace Radiant::StyleSheetParser {
 		this->registerFunction("rgba", &Functions::rgba);
 	}
 
-	std::unordered_map<std::string, StyleSheet> Parser::getStyleSheets(std::filesystem::path path) {
-		std::vector<Token> tokens = this->tokenize(path);
-		AbstractSyntaxTree abstractSyntaxTree(tokens);
-		abstractSyntaxTree.display();
-
-		return abstractSyntaxTree.toStyleSheets(Parser::FUNCTION_MAP);
-	}
-
-	std::vector<Token> Parser::tokenize(std::filesystem::path file) {
-		if (!std::filesystem::exists(file)) {
-			std::cout << "Invalid Path: " << std::filesystem::absolute(file) << "\n";
+	std::unordered_map<std::string, StyleSheet> Parser::parseStyleSheet(std::filesystem::path path) {
+		if (!std::filesystem::exists(path)) {
+			std::cout << "Invalid Path: " << std::filesystem::absolute(path) << "\n";
 		}
 
-		std::ifstream      stream(file);
+		std::ifstream      stream(path);
 		std::vector<Token> tokens;
 
 		std::string line;
@@ -48,7 +40,15 @@ namespace Radiant::StyleSheetParser {
 		}
 		stream.close();
 
-		return this->tokenize(fileContents);
+		return this->parseStyleSheet(fileContents);
+	}
+
+	std::unordered_map<std::string, StyleSheet> Parser::parseStyleSheet(const std::string& stylesheet) {
+		std::vector<Token> tokens = this->tokenize(stylesheet);
+		AbstractSyntaxTree abstractSyntaxTree(tokens);
+		abstractSyntaxTree.display();
+
+		return abstractSyntaxTree.toStyleSheets(Parser::FUNCTION_MAP);
 	}
 
 	std::vector<Token> Parser::tokenize(std::string contents) {
