@@ -4,14 +4,6 @@
 #include <string>
 #include <vector>
 
-/* Store function type as outline.
- *
- *
- *
- *
- *
- * */
-
 namespace Radiant::StyleSheetParser {
 	class StyleSheetValue;
 

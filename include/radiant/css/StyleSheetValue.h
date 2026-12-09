@@ -32,18 +32,31 @@ namespace Radiant::StyleSheetParser {
 			}
 
 			template <Types::StyleSheetType T>
-			static StyleSheetValue fromString(std::string strValue) {
+			static std::optional<StyleSheetValue> fromString(std::string strValue) {
 				if constexpr (std::is_same_v<T, Types::Unit>) {
-					return {Types::Unit::fromString(strValue)};
+					std::optional<Types::Unit> value = Types::Unit::fromString(strValue);
+					return StyleSheetValue::verify<Types::Unit>(value);
 				} else if constexpr (std::is_same_v<T, Types::Color>) {
-					return {Types::Color::fromString(strValue)};
+					std::optional<Types::Color> value = Types::Color::fromString(strValue);
+					return StyleSheetValue::verify<Types::Color>(value);
 				} else if constexpr (std::is_same_v<T, Types::Integer>) {
-					return {Types::Integer::fromString(strValue)};
+					std::optional<Types::Integer> value = Types::Integer::fromString(strValue);
+					return StyleSheetValue::verify<Types::Integer>(value);
 				} else if constexpr (std::is_same_v<T, Types::Float>) {
-					return {Types::Float::fromString(strValue)};
+					std::optional<Types::Float> value = Types::Float::fromString(strValue);
+					return StyleSheetValue::verify<Types::Float>(value);
 				} else if constexpr (std::is_same_v<T, std::string>) {
-					return {strValue};
+					return {{strValue}};
 				}
+				return std::nullopt;
+			}
+
+			template <Types::StyleSheetType T>
+			static std::optional<StyleSheetValue> verify(std::optional<T> value) {
+				if (!value.has_value()) {
+					return std::nullopt;
+				}
+				return StyleSheetValue{value.value()};
 			}
 
 		private:

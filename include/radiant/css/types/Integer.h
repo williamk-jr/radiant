@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdint>
+#include <optional>
 #include <string>
 
 namespace Radiant::StyleSheetParser::Types {
@@ -13,7 +14,7 @@ namespace Radiant::StyleSheetParser::Types {
 				return this->value;
 			}
 
-			static Integer fromString(const std::string& str);
+			static std::optional<Integer> fromString(const std::string& str);
 
 		private:
 			int32_t value;

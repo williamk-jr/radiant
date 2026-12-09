@@ -10,6 +10,7 @@
 #include "radiant/css/types/Unit.h"
 #include "radiant/util/logger/Logger.h"
 
+#include <optional>
 #include <queue>
 #include <stack>
 #include <utility>
@@ -103,8 +104,13 @@ namespace Radiant::StyleSheetParser {
 
 						// Level 3: property values
 						for (AstNode* valueNode : propertyNode->children) {
-							std::string tokenValue(valueNode->token.getValue());
-							styleSheetEntry.add(this->valueOfNode(valueNode, functionMap));
+							std::optional<StyleSheetValue> value = this->valueOfNode(valueNode, functionMap);
+							if (!value.has_value()) {
+								Logger::warn("Could not interpret node value.");
+								continue;
+							}
+
+							styleSheetEntry.add(value.value());
 						}
 
 						// Verify that the property has a corosponding enum mapped.
@@ -123,7 +129,7 @@ namespace Radiant::StyleSheetParser {
 		return stylesheets;
 	}
 
-	StyleSheetValue AbstractSyntaxTree::valueOfNode(
+	std::optional<StyleSheetValue> AbstractSyntaxTree::valueOfNode(
 	    AstNode* node, const std::unordered_map<std::string, std::shared_ptr<Types::RuntimeFunction>>& functionMap) {
 		std::string tokenValue = node->token.getValue();
 
@@ -149,7 +155,13 @@ namespace Radiant::StyleSheetParser {
 			case AstNodeType::FUNCTION: {
 				std::vector<StyleSheetValue> parameters;
 				for (int i = 0; i < node->children.size(); i++) {
-					parameters.push_back(this->valueOfNode(node->children[i], functionMap));
+					std::optional<StyleSheetValue> value = this->valueOfNode(node->children[i], functionMap);
+					if (!value.has_value()) {
+						Logger::warn("Could not interpret node value.");
+						continue;
+					}
+
+					parameters.push_back(value.value());
 				}
 
 				return StyleSheetValue(Types::Function(tokenValue, functionMap.at(tokenValue), parameters));
@@ -158,6 +170,7 @@ namespace Radiant::StyleSheetParser {
 				Logger::error("Invalid Property Value: \"" + tokenValue + "\"");
 				break;
 		}
+		return std::nullopt;
 	}
 
 	void AbstractSyntaxTree::display() {

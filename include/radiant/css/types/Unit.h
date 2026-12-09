@@ -1,4 +1,5 @@
 #pragma once
+#include <optional>
 #include <string>
 #include <unordered_map>
 
@@ -15,7 +16,7 @@ namespace Radiant::StyleSheetParser::Types {
 
 			Unit resolve(float referenceLength);
 
-			static Unit fromString(std::string str);
+			static std::optional<Unit> fromString(std::string str);
 
 		private:
 			float    value;

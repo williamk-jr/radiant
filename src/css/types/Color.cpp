@@ -2,6 +2,7 @@
 
 #include "radiant/util/string_util.h"
 
+#include <optional>
 #include <string>
 
 namespace Radiant::StyleSheetParser::Types {
@@ -42,11 +43,12 @@ namespace Radiant::StyleSheetParser::Types {
 		return Color::COLOR_KEYWORDS.find(str) != Color::COLOR_KEYWORDS.end() || string_util::isHexadecimal(str);
 	}
 
-	Color Color::fromString(std::string color) {
+	std::optional<Color> Color::fromString(std::string color) {
 		if (Color::COLOR_KEYWORDS.find(color) != Color::COLOR_KEYWORDS.end()) {
 			return Color(Color::COLOR_KEYWORDS[color]);
 		} else if (string_util::isHexadecimal(color)) {
 			return Color(std::stoul("0x" + color.substr(1, color.size()), nullptr, 16));
 		}
+		return std::nullopt;
 	};
 } // namespace Radiant::StyleSheetParser::Types

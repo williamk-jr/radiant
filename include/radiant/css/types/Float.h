@@ -1,5 +1,6 @@
 #pragma once
 
+#include <optional>
 #include <string>
 
 namespace Radiant::StyleSheetParser::Types {
@@ -12,7 +13,7 @@ namespace Radiant::StyleSheetParser::Types {
 				return this->value;
 			}
 
-			static Float fromString(const std::string& str);
+			static std::optional<Float> fromString(const std::string& str);
 
 		private:
 			float value;

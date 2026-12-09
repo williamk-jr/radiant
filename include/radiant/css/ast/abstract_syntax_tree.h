@@ -6,6 +6,7 @@
 #include "radiant/css/ast/ast_node.h"
 
 #include <memory>
+#include <optional>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -28,7 +29,7 @@ namespace Radiant::StyleSheetParser {
 			void display();
 
 		private:
-			StyleSheetValue
+			std::optional<StyleSheetValue>
 			valueOfNode(AstNode*                                                                        node,
 			            const std::unordered_map<std::string, std::shared_ptr<Types::RuntimeFunction>>& functionMap);
 

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <unordered_map>
 
@@ -31,7 +32,7 @@ namespace Radiant::StyleSheetParser::Types {
 
 			static bool isColor(const std::string& str);
 
-			static Color fromString(std::string color);
+			static std::optional<Color> fromString(std::string color);
 
 		private:
 			uint32_t                                       rgba;
