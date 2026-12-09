@@ -16,7 +16,9 @@ namespace Radiant::StyleSheetParser::Types {
 
 			Unit resolve(float referenceLength);
 
-			static std::optional<Unit> fromString(std::string str);
+			static std::optional<Unit> fromString(const std::string& str);
+
+			static bool isUnit(const std::string& str);
 
 		private:
 			float    value;

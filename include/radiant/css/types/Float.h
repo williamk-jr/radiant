@@ -13,6 +13,7 @@ namespace Radiant::StyleSheetParser::Types {
 				return this->value;
 			}
 
+			static bool                 isFloat(const std::string& str);
 			static std::optional<Float> fromString(const std::string& str);
 
 		private:

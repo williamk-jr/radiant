@@ -4,6 +4,7 @@
 #include "radiant/css/types/Float.h"
 #include "radiant/css/types/Function.h"
 #include "radiant/css/types/Integer.h"
+#include "radiant/css/types/String.h"
 #include "radiant/css/types/StyleSheetTypes.h"
 #include "radiant/css/types/Unit.h"
 
@@ -13,7 +14,7 @@
 #include <variant>
 
 namespace Radiant::StyleSheetParser {
-	typedef std::variant<std::string, Types::Function, Types::Integer, Types::Float, Types::Unit, Types::Color>
+	typedef std::variant<Types::String, Types::Function, Types::Integer, Types::Float, Types::Unit, Types::Color>
 	    StyleSheetVariant;
 
 	class StyleSheetValue {
@@ -45,8 +46,9 @@ namespace Radiant::StyleSheetParser {
 				} else if constexpr (std::is_same_v<T, Types::Float>) {
 					std::optional<Types::Float> value = Types::Float::fromString(strValue);
 					return StyleSheetValue::verify<Types::Float>(value);
-				} else if constexpr (std::is_same_v<T, std::string>) {
-					return {{strValue}};
+				} else if constexpr (std::is_same_v<T, Types::String>) {
+					std::optional<Types::String> value = Types::String::fromString(strValue);
+					return StyleSheetValue::verify<Types::String>(value);
 				}
 				return std::nullopt;
 			}

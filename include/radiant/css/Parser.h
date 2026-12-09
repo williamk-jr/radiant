@@ -38,8 +38,6 @@ namespace Radiant::StyleSheetParser {
 			StyleSheetValue getValue(AstNode* value);
 			void            addToken(std::vector<Token>& tokenList, std::string token);
 
-			bool isString(const std::string& token);
-			bool isUnit(const std::string& token);
 			bool isIdentifier(const std::string& token);
 	};
 } // namespace Radiant::StyleSheetParser

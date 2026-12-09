@@ -43,11 +43,11 @@ namespace Radiant::StyleSheetParser::Types {
 		return Color::COLOR_KEYWORDS.find(str) != Color::COLOR_KEYWORDS.end() || string_util::isHexadecimal(str);
 	}
 
-	std::optional<Color> Color::fromString(std::string color) {
-		if (Color::COLOR_KEYWORDS.find(color) != Color::COLOR_KEYWORDS.end()) {
-			return Color(Color::COLOR_KEYWORDS[color]);
-		} else if (string_util::isHexadecimal(color)) {
-			return Color(std::stoul("0x" + color.substr(1, color.size()), nullptr, 16));
+	std::optional<Color> Color::fromString(const std::string& str) {
+		if (Color::COLOR_KEYWORDS.find(str) != Color::COLOR_KEYWORDS.end()) {
+			return Color(Color::COLOR_KEYWORDS[str]);
+		} else if (string_util::isHexadecimal(str)) {
+			return Color(std::stoul("0x" + str.substr(1, str.size()), nullptr, 16));
 		}
 		return std::nullopt;
 	};

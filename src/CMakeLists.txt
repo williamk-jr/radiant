@@ -57,6 +57,7 @@ add_library(
   css/types/Color.cpp
   css/types/Float.cpp
   css/types/Function.cpp
+  css/types/String.cpp
   css/types/RuntimeFunction.cpp
   css/types/Integer.cpp
   css/types/Unit.cpp

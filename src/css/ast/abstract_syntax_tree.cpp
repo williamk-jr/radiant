@@ -7,6 +7,7 @@
 #include "radiant/css/types/Function.h"
 #include "radiant/css/types/Integer.h"
 #include "radiant/css/types/RuntimeFunction.h"
+#include "radiant/css/types/String.h"
 #include "radiant/css/types/Unit.h"
 #include "radiant/util/logger/Logger.h"
 
@@ -144,10 +145,10 @@ namespace Radiant::StyleSheetParser {
 				return StyleSheetValue::fromString<Types::Integer>(tokenValue);
 			}
 			case AstNodeType::STRING: {
-				return StyleSheetValue::fromString<std::string>(tokenValue);
+				return StyleSheetValue::fromString<Types::String>(tokenValue);
 			}
 			case AstNodeType::IDENTIFIER: {
-				return StyleSheetValue::fromString<std::string>(tokenValue);
+				return StyleSheetValue::fromString<Types::String>(tokenValue);
 			}
 			case AstNodeType::COLOR: {
 				return StyleSheetValue::fromString<Types::Color>(tokenValue);

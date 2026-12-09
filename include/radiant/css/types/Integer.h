@@ -14,6 +14,7 @@ namespace Radiant::StyleSheetParser::Types {
 				return this->value;
 			}
 
+			static bool                   isInteger(const std::string& str);
 			static std::optional<Integer> fromString(const std::string& str);
 
 		private:

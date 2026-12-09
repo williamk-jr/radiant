@@ -5,6 +5,10 @@
 #include "radiant/css/Token.h"
 #include "radiant/css/ast/abstract_syntax_tree.h"
 #include "radiant/css/types/Color.h"
+#include "radiant/css/types/Float.h"
+#include "radiant/css/types/Integer.h"
+#include "radiant/css/types/String.h"
+#include "radiant/css/types/Unit.h"
 #include "radiant/util/string_util.h"
 
 #include <cctype>
@@ -185,15 +189,15 @@ namespace Radiant::StyleSheetParser {
 	}
 
 	TokenType Parser::identifyToken(std::string token) {
-		if (this->isString(token)) {
+		if (Types::String::isString(token)) {
 			return TokenType::STRING;
-		} else if (this->isUnit(token)) {
+		} else if (Types::Unit::isUnit(token)) {
 			return TokenType::UNIT;
 		} else if (Types::Color::isColor(token)) {
 			return TokenType::COLOR;
-		} else if (string_util::isFloat(token)) {
+		} else if (Types::Float::isFloat(token)) {
 			return TokenType::FLOAT;
-		} else if (string_util::isInteger(token)) {
+		} else if (Types::Integer::isInteger(token)) {
 			return TokenType::INTEGER;
 		} else if (this->isIdentifier(token)) {
 			return TokenType::IDENTFIER;
@@ -207,23 +211,6 @@ namespace Radiant::StyleSheetParser {
 		}
 
 		tokens.push_back(Token(this->identifyToken(token), token));
-	}
-
-	bool Parser::isString(const std::string& token) {
-		return (string_util::startsWith(token, "\"") && string_util::endsWith(token, "\""))
-		    || string_util::startsWith(token, "\'") && string_util::endsWith(token, "\'");
-	}
-
-	bool Parser::isUnit(const std::string& token) {
-		int lastDigitIndex = string_util::findLastOf(token, string_util::isCharNumeric);
-		if (lastDigitIndex == -1 || lastDigitIndex == token.size() - 1) {
-			return false;
-		}
-
-		std::string number = token.substr(0, lastDigitIndex + 1);
-		std::string unit   = token.substr(lastDigitIndex + 1, token.size());
-
-		return string_util::isNumeric(number) && string_util::isAlphabetic(unit);
 	}
 
 	bool Parser::isIdentifier(const std::string& token) {

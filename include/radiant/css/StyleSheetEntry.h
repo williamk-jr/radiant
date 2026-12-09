@@ -11,7 +11,9 @@ namespace Radiant::StyleSheetParser {
 	class StyleSheetEntry {
 		public:
 			StyleSheetEntry() = default;
+
 			StyleSheetEntry(size_t capacity);
+
 			StyleSheetEntry(std::initializer_list<StyleSheetValue> values);
 
 			void add(StyleSheetValue value);

@@ -28,7 +28,19 @@ namespace Radiant::StyleSheetParser::Types {
 		return *this;
 	}
 
-	std::optional<Unit> Unit::fromString(std::string str) {
+	bool Unit::isUnit(const std::string& token) {
+		int lastDigitIndex = string_util::findLastOf(token, string_util::isCharNumeric);
+		if (lastDigitIndex == -1 || lastDigitIndex == token.size() - 1) {
+			return false;
+		}
+
+		std::string number = token.substr(0, lastDigitIndex + 1);
+		std::string unit   = token.substr(lastDigitIndex + 1, token.size());
+
+		return string_util::isNumeric(number) && string_util::isAlphabetic(unit);
+	}
+
+	std::optional<Unit> Unit::fromString(const std::string& str) {
 		int valueEnd = string_util::findLastOf(str, [](unsigned char c) { return string_util::isCharNumeric(c); });
 
 		float                  value  = 0.0;

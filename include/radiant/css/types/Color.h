@@ -32,7 +32,7 @@ namespace Radiant::StyleSheetParser::Types {
 
 			static bool isColor(const std::string& str);
 
-			static std::optional<Color> fromString(std::string color);
+			static std::optional<Color> fromString(const std::string& str);
 
 		private:
 			uint32_t                                       rgba;

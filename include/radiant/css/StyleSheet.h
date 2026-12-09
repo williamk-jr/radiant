@@ -8,7 +8,8 @@ namespace Radiant::StyleSheetParser {
 		public:
 			StyleSheet();
 
-			void   add(StyleSheetProperty property, StyleSheetEntry entry);
+			void add(StyleSheetProperty property, StyleSheetEntry entry);
+
 			size_t size() const;
 
 			StyleSheetEntry getOrDefault(StyleSheetProperty property, StyleSheetEntry defaultEntry);
