@@ -27,10 +27,6 @@
 #include <vulkan/vulkan_core.h>
 
 namespace Radiant {
-	struct RenderContext {
-			uint32_t imageIndex;
-			bool     rendering = false;
-	};
 
 	class Renderer {
 		public:
@@ -91,6 +87,11 @@ namespace Radiant {
 			std::vector<VkDescriptorSetLayout> getDescriptorSetLayouts();
 
 		private:
+			struct RenderContext {
+					uint32_t imageIndex;
+					bool     rendering = false;
+			};
+
 			std::vector<const char*> instanceExtensions;
 			std::vector<const char*> instanceLayers;
 

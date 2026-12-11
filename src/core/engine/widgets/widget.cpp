@@ -1,6 +1,7 @@
 #include "radiant/core/engine/widgets/widget.h"
 
 #include "radiant/core/engine/LayoutBox.h"
+#include "radiant/core/engine/RenderContext.h"
 #include "radiant/core/engine/layout/LayoutManager.h"
 #include "radiant/core/engine/layout/WidgetManager.h"
 #include "radiant/css/StyleSheet.h"
@@ -114,7 +115,21 @@ namespace Radiant {
 		this->updateLayout();
 	}
 
-	void Widget::render() {}
+	void Widget::render(std::shared_ptr<RenderContext> context) {
+
+		StyleSheetParser::StyleSheetEntry backgroundColorEntry = this->getStyle(
+		    StyleSheetParser::StyleSheetProperty::BACKGROUND_COLOR, {{StyleSheetParser::Types::Color(255, 0, 0, 255)}});
+
+		StyleSheetParser::Types::Color backgroundColor =
+		    backgroundColorEntry.get<StyleSheetParser::Types::Color>().value();
+
+		context->appendSimple({
+		    {backgroundColor.getRed(), backgroundColor.getGreen(), backgroundColor.getBlue(),
+		     backgroundColor.getAlpha()},
+		    {this->getPositionX(), this->getPositionY()},
+		    {this->getWidth(), this->getHeight()},
+		});
+	}
 
 	void Widget::updateLayout() {
 		this->layoutManager.updateLayout(this);

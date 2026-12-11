@@ -18,13 +18,16 @@ namespace Radiant {
 		public:
 			FontManager();
 
-			Font                         loadFont(std::filesystem::path path);
+			Font  loadFont(std::filesystem::path path);
+			Font& getDefaultFont();
+
 			TextureAtlas&                getTextureAtlas();
 			bool                         isTextureAtlasDirty();
 			void                         markTextureAtlasClean();
 			std::unique_ptr<RenderBatch> compileStringGeometry(Font& font, Box boundingBox, std::string str);
 
 		private:
+			std::unique_ptr<Font>         defaultFont;
 			std::unique_ptr<FontCache>    fontCache;
 			std::unique_ptr<FontGPUCache> fontGpuCache;
 

@@ -3,14 +3,9 @@
 #include "radiant/core/render/Rect2D.h"
 #include "radiant/core/render/batch/RenderBatch.h"
 #include "radiant/css/Parser.h"
-#include "radiant/css/StyleSheetEntry.h"
-#include "radiant/css/StyleSheetValue.h"
-#include "radiant/css/types/Color.h"
-#include "radiant/util/logger/Logger.h"
 
 #include <memory>
 #include <stack>
-#include <string>
 
 namespace Radiant {
 	WidgetManager::WidgetManager(Window& window, StyleSheetParser::Parser& styleSheetParser)
@@ -28,7 +23,7 @@ namespace Radiant {
 		return this->styleSheetParser;
 	}
 
-	RenderBatch WidgetManager::createRenderBatch() {
+	RenderBatch WidgetManager::createRenderBatch(std::shared_ptr<RenderContext> context) {
 		RenderBatch batch;
 
 		std::stack<Widget*> widgets;
@@ -38,19 +33,20 @@ namespace Radiant {
 			Widget* currentWidget = widgets.top();
 			widgets.pop();
 
-			StyleSheetParser::StyleSheetEntry backgroundColorEntry =
-			    currentWidget->getStyle(StyleSheetParser::StyleSheetProperty::BACKGROUND_COLOR,
-			                            {{StyleSheetParser::Types::Color(255, 0, 0, 255)}});
+			currentWidget->render(context);
+			// StyleSheetParser::StyleSheetEntry backgroundColorEntry =
+			//     currentWidget->getStyle(StyleSheetParser::StyleSheetProperty::BACKGROUND_COLOR,
+			//                             {{StyleSheetParser::Types::Color(255, 0, 0, 255)}});
 
-			StyleSheetParser::Types::Color backgroundColor =
-			    backgroundColorEntry.get<StyleSheetParser::Types::Color>(0).value();
+			// StyleSheetParser::Types::Color backgroundColor =
+			//     backgroundColorEntry.get<StyleSheetParser::Types::Color>().value();
 
-			batch.instances.push_back({
-			    {backgroundColor.getRed(), backgroundColor.getGreen(), backgroundColor.getBlue(),
-			     backgroundColor.getAlpha()},
-			    {currentWidget->getPositionX(), currentWidget->getPositionY()},
-			    {currentWidget->getWidth(), currentWidget->getHeight()},
-			});
+			// batch.instances.push_back({
+			//     {backgroundColor.getRed(), backgroundColor.getGreen(), backgroundColor.getBlue(),
+			//      backgroundColor.getAlpha()},
+			//     {currentWidget->getPositionX(), currentWidget->getPositionY()},
+			//     {currentWidget->getWidth(), currentWidget->getHeight()},
+			// });
 
 			for (Widget* child : currentWidget->getChildren()) {
 				widgets.push(child);

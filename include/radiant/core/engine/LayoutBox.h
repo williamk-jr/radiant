@@ -1,5 +1,7 @@
 #pragma once
 
+#include "radiant/util/Box.h"
+
 #include <cstdint>
 
 namespace Radiant {
@@ -14,6 +16,11 @@ namespace Radiant {
 		public:
 			LayoutBox();
 			LayoutBox(int32_t positionX, int32_t positionY, uint32_t width, uint32_t height);
+
+			Box getMarginBox() const;
+			Box getPaddingBox() const;
+			Box getBorderBox() const;
+			Box getContentBox() const;
 
 			int32_t getMarginBoxX() const;
 			int32_t getMarginBoxY() const;

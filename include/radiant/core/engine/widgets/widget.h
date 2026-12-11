@@ -1,7 +1,7 @@
 #pragma once
 #include "radiant/core/engine/LayoutBox.h"
+#include "radiant/core/engine/Renderable.h"
 #include "radiant/core/engine/layout/LayoutManager.h"
-#include "radiant/core/render/renderable.h"
 #include "radiant/css/Parser.h"
 #include "radiant/css/StyleSheetProperty.h"
 
@@ -66,7 +66,7 @@ namespace Radiant {
 
 			void addChild(Widget* child);
 
-			void render() override;
+			void render(std::shared_ptr<RenderContext> context) override;
 
 		private:
 			std::shared_ptr<Widget> parent;

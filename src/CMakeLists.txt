@@ -9,6 +9,8 @@ add_library(
   core/engine/layout/WidgetManager.cpp
   core/engine/LayoutBox.cpp
   core/engine/RadiantEngine.cpp
+  core/engine/RenderContext.cpp
+  core/engine/widgets/LabelWidget.cpp
   core/engine/widgets/widget.cpp
   core/render/Color.cpp
   core/render/models/Model.cpp
@@ -57,9 +59,9 @@ add_library(
   css/types/Color.cpp
   css/types/Float.cpp
   css/types/Function.cpp
-  css/types/String.cpp
-  css/types/RuntimeFunction.cpp
   css/types/Integer.cpp
+  css/types/RuntimeFunction.cpp
+  css/types/String.cpp
   css/types/Unit.cpp
   util/Box.cpp
   util/debug/ExecutionProfiler.cpp

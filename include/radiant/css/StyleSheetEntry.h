@@ -23,6 +23,11 @@ namespace Radiant::StyleSheetParser {
 				return this->values[index].get<T>();
 			}
 
+			template <Types::StyleSheetType T>
+			auto get() {
+				return this->values[0].get<T>();
+			}
+
 			size_t size();
 
 		private:

@@ -1,17 +1,13 @@
 #include "radiant/core/engine/RadiantEngine.h"
 
-#include "radiant/core/engine/StyleSheetPropertyResolvers.h"
-#include "radiant/core/engine/StyleSheetStandardFunctions.h"
 #include "radiant/core/engine/font/Bitmap.h"
 #include "radiant/core/engine/font/Font.h"
 #include "radiant/core/engine/layout/WidgetManager.h"
 #include "radiant/core/render/TextureAtlas.h"
 #include "radiant/core/render/Window.h"
 #include "radiant/core/render/models/Quad2D.h"
-#include "radiant/core/render/resources/shader/Texture.h"
 #include "radiant/core/render/vulkan/pipeline/VulkanGraphicsPipelineBuilder.h"
 #include "radiant/css/Parser.h"
-#include "radiant/css/StyleSheetEntry.h"
 
 #include <filesystem>
 #include <glm/ext/matrix_clip_space.hpp>
@@ -20,6 +16,12 @@
 #include <unordered_map>
 #include <vector>
 #include <vulkan/vulkan_core.h>
+
+/* TODO
+ *
+ * Better default font integration.
+ *
+ * */
 
 namespace Radiant {
 	RadiantEngine::RadiantEngine(const std::string& title, uint32_t width, uint32_t height) {
@@ -143,26 +145,9 @@ namespace Radiant {
 		this->indexBuffer->append(indicies);
 	}
 
-	void RadiantEngine::registerProperties() {
-		/*
-		    this->stylesheetParser->registerProperty("top", {StyleSheetParser::ValueTypes::UNIT},
-		                                             {{StyleSheetParser::Unit{0.0f,
-		   StyleSheetParser::UnitType::PIXEL}}}, PropertyResolvers::UNIT_LIST_RESOLVER);
-		    this->stylesheetParser->registerProperty("bottom", {StyleSheetParser::ValueTypes::UNIT},
-		                                             {{StyleSheetParser::Unit{0.0f,
-		   StyleSheetParser::UnitType::PIXEL}}}, PropertyResolvers::UNIT_LIST_RESOLVER);
-		    this->stylesheetParser->registerProperty("left", {StyleSheetParser::ValueTypes::UNIT},
-		                                             {{StyleSheetParser::Unit{0.0f,
-		   StyleSheetParser::UnitType::PIXEL}}}, PropertyResolvers::UNIT_LIST_RESOLVER);
-		    this->stylesheetParser->registerProperty("right", {StyleSheetParser::ValueTypes::UNIT},
-		                                             {{StyleSheetParser::Unit{0.0f,
-		   StyleSheetParser::UnitType::PIXEL}}}, PropertyResolvers::UNIT_LIST_RESOLVER);
-		                                         */
-	}
+	void RadiantEngine::registerProperties() {}
 
-	void RadiantEngine::registerFunctions() {
-		// this->stylesheetParser->registerFunction("rgb", &StyleSheetStandardFunctions::rgb);
-	}
+	void RadiantEngine::registerFunctions() {}
 
 	RadiantEngine::~RadiantEngine() {
 		renderer->waitIdle();
@@ -186,10 +171,12 @@ namespace Radiant {
 			this->fontManager->markTextureAtlasClean();
 		}
 
-		RenderBatch batch = this->widgetManager->createRenderBatch();
-		if (!batch.instances.empty()) { // If empty, instanceBuffer does not need to be updated
+		std::shared_ptr<RenderContext> context = std::make_shared<RenderContext>(*this->fontManager);
+		this->widgetManager->createRenderBatch(context);
+
+		if (context->hasSimpleGeometry()) { // If empty, instanceBuffer does not need to be updated
 			this->instanceBuffer->resetOffset();
-			this->instanceBuffer->append(batch.instances);
+			this->instanceBuffer->append(context->getSimpleGeometry().instances);
 		}
 
 		Radiant::Color color{0, 0, 0, 1};
@@ -217,11 +204,12 @@ namespace Radiant {
 
 		// Bind buffers
 		renderer->bindVertexBuffer(*this->vertexBuffer);
-		renderer->bindInstanceBuffer(*this->instanceBuffer, sizeof(Instance) * batch.instances.size());
+		renderer->bindInstanceBuffer(*this->instanceBuffer,
+		                             sizeof(Instance) * context->getSimpleGeometry().instances.size());
 		renderer->bindIndexBuffer(*this->indexBuffer);
 
 		// Draw
-		renderer->drawIndexed(6, batch.instances.size());
+		renderer->drawIndexed(6, context->getSimpleGeometry().instances.size());
 
 		std::unique_ptr<RenderBatch> charBatch = this->fontManager->compileStringGeometry(
 		    *this->notoSans, {0, 0, 1000, 1000},
@@ -261,8 +249,9 @@ namespace Radiant {
 		    "porta nisi. Donec in dolor ligula.\n\n");
 		VkDeviceSize charInstanceStart = this->instanceBuffer->getOffset();
 
-		if (!charBatch->instances.empty()) { // If empty, instanceBuffer does not need to be updated
-			this->instanceBuffer->append(charBatch->instances);
+		// Render text
+		if (context->hasTypographicGeometry()) {
+			this->instanceBuffer->append(context->getTypographicGeometry().instances);
 		}
 
 		renderer->bindPipeline(*this->alphaMapGraphicsPipeline);
@@ -270,9 +259,9 @@ namespace Radiant {
 		renderer->bindResource(*this->alphaMapGraphicsPipeline, *this->fontAtlasGpu, 1);
 
 		renderer->bindInstanceBuffer(*this->instanceBuffer, charInstanceStart,
-		                             sizeof(Instance) * charBatch->instances.size());
+		                             sizeof(Instance) * context->getTypographicGeometry().instances.size());
 
-		renderer->drawIndexed(6, charBatch->instances.size());
+		renderer->drawIndexed(6, context->getTypographicGeometry().instances.size());
 
 		renderer->endRendering();
 		renderer->endFrame();

@@ -1,18 +1,47 @@
 #include "radiant/core/engine/LayoutBox.h"
 
+#include "radiant/util/Box.h"
+
 namespace Radiant {
 
 	LayoutBox::LayoutBox() {
-		this->padding = {10, 10, 10, 10};
-		this->border  = {10, 10, 10, 10};
-		this->margin  = {10, 10, 10, 10};
+		// this->padding = {10, 10, 10, 10};
+		this->border = {10, 10, 10, 10};
+		this->margin = {10, 10, 10, 10};
 	}
 
 	LayoutBox::LayoutBox(int32_t positionX, int32_t positionY, uint32_t width, uint32_t height)
 	    : positionX(positionX), positionY(positionY), width(width), height(height) {
-		this->padding = {10, 10, 10, 10};
-		this->border  = {10, 10, 10, 10};
-		this->margin  = {10, 10, 10, 10};
+		// this->padding = {10, 10, 10, 10};
+		this->border = {10, 10, 10, 10};
+		this->margin = {10, 10, 10, 10};
+	}
+
+	Box LayoutBox::getMarginBox() const {
+		return {(float)this->getMarginBoxX(), (float)this->getMarginBoxY(),
+		        (float)this->getMarginBoxX() + this->getMarginBoxWidth(),
+		        (float)this->getMarginBoxY() + this->getMarginBoxHeight()};
+	}
+
+	Box LayoutBox::getPaddingBox() const {
+
+		return {(float)this->getPaddingBoxX(), (float)this->getPaddingBoxY(),
+		        (float)this->getPaddingBoxX() + this->getPaddingBoxWidth(),
+		        (float)this->getPaddingBoxY() + this->getPaddingBoxHeight()};
+	}
+
+	Box LayoutBox::getBorderBox() const {
+
+		return {(float)this->getBorderBoxX(), (float)this->getBorderBoxY(),
+		        (float)this->getBorderBoxX() + this->getBorderBoxWidth(),
+		        (float)this->getBorderBoxY() + this->getBorderBoxHeight()};
+	}
+
+	Box LayoutBox::getContentBox() const {
+
+		return {(float)this->getContentBoxX(), (float)this->getContentBoxY(),
+		        (float)this->getContentBoxX() + this->getContentBoxWidth(),
+		        (float)this->getContentBoxY() + this->getContentBoxHeight()};
 	}
 
 	int32_t LayoutBox::getMarginBoxX() const {
@@ -40,11 +69,11 @@ namespace Radiant {
 	}
 
 	int32_t LayoutBox::getContentBoxX() const {
-		return this->positionX + padding.left;
+		return this->getPaddingBoxX() + padding.left;
 	}
 
 	int32_t LayoutBox::getContentBoxY() const {
-		return this->positionY + padding.top;
+		return this->getPaddingBoxY() + padding.top;
 	}
 
 	int32_t LayoutBox::getMarginBoxWidth() const {

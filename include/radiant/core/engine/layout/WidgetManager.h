@@ -5,7 +5,6 @@
 #include "radiant/css/Parser.h"
 
 #include <memory>
-#include <unordered_map>
 
 namespace Radiant {
 	class WidgetManager {
@@ -14,7 +13,7 @@ namespace Radiant {
 
 			std::shared_ptr<Widget>   getRootWidget();
 			StyleSheetParser::Parser& getStyleSheetParser();
-			RenderBatch               createRenderBatch();
+			RenderBatch               createRenderBatch(std::shared_ptr<RenderContext> context);
 
 		private:
 			StyleSheetParser::Parser& styleSheetParser;

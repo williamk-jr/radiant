@@ -1,4 +1,5 @@
 #include "radiant/core/engine/RadiantEngine.h"
+#include "radiant/core/engine/widgets/LabelWidget.h"
 #include "radiant/core/engine/widgets/widget.h"
 #include "radiant/css/StyleSheetEntry.h"
 #include "radiant/css/StyleSheetProperty.h"
@@ -42,7 +43,8 @@ int main() {
 	std::vector<std::shared_ptr<Radiant::Widget>> widgets;
 
 	for (int i = 0; i < 6; i++) {
-		widgets.push_back(std::make_shared<Radiant::Widget>(engine.getRootWidget(), 0, 0, 200, 100));
+		widgets.push_back(
+		    std::make_shared<Radiant::LabelWidget>("Hello World", engine.getRootWidget(), 0, 0, 200, 100));
 
 		widgets[i]->addStyle(
 		    Radiant::StyleSheetParser::StyleSheetProperty::LEFT,

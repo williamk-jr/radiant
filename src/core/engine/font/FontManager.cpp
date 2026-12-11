@@ -20,10 +20,18 @@ namespace Radiant {
 	FontManager::FontManager() {
 		this->fontCache    = std::make_unique<FontCache>(1024 * 4, FONT_CACHE_GLYPH | FONT_CACHE_SMALL_BITMAP);
 		this->fontGpuCache = std::make_unique<FontGPUCache>();
+		this->defaultFont =
+		    std::make_unique<Font>(this->loadFont("/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf"));
+
+		this->defaultFont->setPointSize(16);
 	}
 
 	Font FontManager::loadFont(std::filesystem::path path) {
 		return {*this->fontCache, {path, 0}};
+	}
+
+	Font& FontManager::getDefaultFont() {
+		return *this->defaultFont;
 	}
 
 	std::unique_ptr<RenderBatch> FontManager::compileStringGeometry(Font& font, Box boundingBox, std::string str) {
